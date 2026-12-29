@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Site interne : à retirer seulement si le site devient public -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Les projets et les personnes de l'équipe Data & AI du siège de Lidl.">
+  <title>Équipe Data &amp; AI, siège de Lidl</title>
+  <link rel="icon" href="icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-vue="logo">
+
+  <!-- 1. Visite : logo, campus, bâtiment, étage -->
+  <div class="visite" id="visite">
+    <div class="panneau" id="panneau"></div>
+    <div class="disque" aria-hidden="true"></div>
+    <div class="maquette" id="maquette">
+      <canvas id="toile" aria-hidden="true"></canvas>
+      <div class="reperes" id="reperes"></div>
+      <p class="bulle" id="bulle" hidden></p>
+    </div>
+
+    <button class="logo" id="logo" type="button" aria-label="Entrer sur le campus">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <circle class="logo-anneau" cx="200" cy="200" r="180"/>
+        <g class="logo-lettres" transform="translate(200 200) scale(.9) translate(-212 -200)">
+          <path class="l1" d="M62 142h34v84h42v32H62z"/>
+          <g class="l2" transform="translate(-3 0) rotate(12 170 200)"><rect x="152" y="176" width="34" height="82"/><circle class="point" cx="169" cy="148" r="19"/></g>
+          <path class="l3" fill-rule="evenodd" d="M210 142h36c36 0 58 22 58 58s-22 58-58 58h-36zm33 31v54c17 0 27-9 27-27s-10-27-27-27z"/>
+          <path class="l4" d="M314 142h34v84h28v32h-62z"/>
+        </g>
+      </svg>
+      <span class="logo-invite">Cliquez pour entrer</span>
+    </button>
+
+    <a class="raccourci" id="raccourci" href="#data-ai">Aller directement aux projets</a>
+  </div>
+
+  <!-- 2. Site de l'équipe -->
+  <div class="site" id="site" hidden>
+    <p class="brouillon" id="brouillon" hidden>Version de travail : les contenus marqués « Exemple » sont fictifs et se remplacent dans commun/contenu.js.</p>
+    <header class="entete">
+      <nav class="chemin" id="chemin" aria-label="Où suis-je"></nav>
+      <nav class="menu" aria-label="Navigation principale">
+        <a href="#projets">Projets</a>
+        <a href="#resultats">Résultats</a>
+        <a href="#equipe">Équipe</a>
+        <a href="#proposer">Proposer un sujet</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="accueil">
+        <h1 tabindex="-1" id="titre-site">Data &amp; AI</h1>
+        <p>Nous aidons les métiers de Lidl à décider avec leurs données. Derrière chaque fenêtre, un projet de l'équipe.</p>
+      </section>
+
+      <section class="immeuble" id="projets" aria-labelledby="titre-projets">
+        <div class="toiture">
+          <h2 id="titre-projets">Projets</h2>
+          <div class="filtres" id="filtres" role="group" aria-label="Filtrer par métier"></div>
+        </div>
+        <p class="hors-ecran" id="compte" role="status"></p>
+        <ul class="facade" id="facade"></ul>
+      </section>
+
+      <section class="resultats" id="resultats" aria-labelledby="titre-resultats">
+        <div class="resultats-intro">
+          <h2 id="titre-resultats">Ce que ça rapporte</h2>
+          <p id="calcul"></p>
+        </div>
+        <dl class="ticket" id="ticket"></dl>
+      </section>
+
+      <section class="equipe" id="equipe" aria-labelledby="titre-equipe">
+        <div class="equipe-intro">
+          <h2 id="titre-equipe">L'équipe</h2>
+          <p>Vous ne savez pas à qui vous adresser ? Cherchez votre sujet dans la colonne « À voir pour ».</p>
+        </div>
+        <ul class="membres" id="membres"></ul>
+      </section>
+
+      <section class="proposer" id="proposer" aria-labelledby="titre-proposer">
+        <div>
+          <h2 id="titre-proposer">Il reste une fenêtre libre</h2>
+          <ol class="etapes" id="etapes"></ol>
+        </div>
+        <form class="demande" id="formulaire">
+          <h3>Proposer un sujet</h3>
+          <label for="f-probleme">Quel problème voulez-vous régler ?</label>
+          <textarea id="f-probleme" name="probleme" rows="3" required></textarea>
+          <label for="f-qui">Qui est concerné ?</label>
+          <input id="f-qui" name="qui" type="text" autocomplete="off">
+          <label for="f-donnees">Quelles données existent déjà ?</label>
+          <input id="f-donnees" name="donnees" type="text" autocomplete="off">
+          <label for="f-quand">Pour quand ?</label>
+          <input id="f-quand" name="quand" type="text" autocomplete="off">
+          <button type="submit">Préparer l'e-mail</button>
+          <p class="demande-aide" id="aide" role="status">Votre messagerie s'ouvrira avec le message prêt à envoyer.</p>
+        </form>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <p>Équipe Data &amp; AI, siège de Lidl. Site à usage interne.</p>
+      <a href="#campus">Retourner sur le campus</a>
+    </footer>
+  </div>
+
+  <dialog class="fiche" id="fiche" aria-labelledby="fiche-titre"></dialog>
+
+  <noscript><p>Activez JavaScript pour visiter le campus et voir les projets.</p></noscript>
+  <script src="../commun/contenu.js"></script>
+  <script src="motifs.js"></script>
+  <script src="campus.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>

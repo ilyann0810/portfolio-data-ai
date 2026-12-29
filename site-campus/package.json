@@ -1,0 +1,8 @@
+{
+  "name": "portfolio-data-ai",
+  "private": true,
+  "scripts": {
+    "construire": "esbuild source/campus.js --bundle --minify --format=iife --outfile=campus.js"
+  },
+  "devDependencies": { "esbuild": "^0.28.2", "three": "^0.188.0" }
+}

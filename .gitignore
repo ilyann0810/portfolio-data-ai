@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+*.log
+
+# Pas encore publié : licence du tutoriel d origine à valider (voir site-gsap/README.md)
+site-gsap/
